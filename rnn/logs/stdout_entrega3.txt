@@ -1,0 +1,320 @@
+
+### F0_fix_lstm
+feature=signal band=gamma X=(4044, 128, 14) split=group train/val/test=2796/624/624 device=cuda
+ep 001 | train 2.2020/0.110 | val 2.1977/0.117 f1 0.034 | best@1
+ep 004 | train 2.1933/0.130 | val 2.1972/0.123 f1 0.042 | best@4
+ep 007 | train 2.1859/0.132 | val 2.2031/0.104 f1 0.044 | best@7
+ep 009 | train 2.1832/0.146 | val 2.2080/0.109 f1 0.047 | best@9
+ep 010 | train 2.1810/0.137 | val 2.2130/0.101 f1 0.051 | best@10
+ep 011 | train 2.1793/0.143 | val 2.2123/0.104 f1 0.052 | best@11
+ep 012 | train 2.1756/0.145 | val 2.1995/0.106 f1 0.054 | best@12
+ep 014 | train 2.1756/0.155 | val 2.2075/0.099 f1 0.059 | best@14
+ep 016 | train 2.1690/0.152 | val 2.2151/0.106 f1 0.064 | best@16
+ep 017 | train 2.1628/0.154 | val 2.2147/0.114 f1 0.067 | best@17
+ep 020 | train 2.1581/0.159 | val 2.2181/0.106 f1 0.067 | best@17
+ep 022 | train 2.1455/0.180 | val 2.2257/0.109 f1 0.069 | best@22
+ep 024 | train 2.1282/0.167 | val 2.2294/0.111 f1 0.083 | best@24
+ep 025 | train 2.1259/0.183 | val 2.2323/0.127 f1 0.089 | best@25
+ep 028 | train 2.1018/0.204 | val 2.2442/0.128 f1 0.089 | best@28
+ep 030 | train 2.0906/0.210 | val 2.2703/0.123 f1 0.100 | best@30
+ep 031 | train 2.0819/0.214 | val 2.2748/0.133 f1 0.109 | best@31
+ep 040 | train 1.9964/0.255 | val 2.3569/0.112 f1 0.085 | best@31
+ep 050 | train 1.8578/0.324 | val 2.6322/0.093 f1 0.078 | best@31
+ep 060 | train 1.6871/0.388 | val 2.9710/0.095 f1 0.083 | best@31
+ep 070 | train 1.5419/0.440 | val 3.3055/0.087 f1 0.079 | best@31
+Early stopping at epoch 71.
+
+[rnn_F0_fix_lstm] train acc 0.214 | val acc/F1 0.1330/0.1089 | test acc/F1 0.1378/0.1034 | window test acc 0.115 | 21s
+
+
+
+### F1_bp_lstm
+feature=bandpower band=all X=(4044, 15, 70) split=group train/val/test=2796/624/624 device=cuda
+ep 001 | train 2.1977/0.103 | val 2.1983/0.117 f1 0.056 | best@1
+ep 002 | train 2.1854/0.133 | val 2.1996/0.107 f1 0.076 | best@2
+ep 004 | train 2.1221/0.191 | val 2.2296/0.111 f1 0.084 | best@4
+ep 010 | train 1.7447/0.349 | val 2.6908/0.098 f1 0.097 | best@10
+ep 012 | train 1.6174/0.414 | val 2.8228/0.104 f1 0.097 | best@12
+ep 013 | train 1.5303/0.415 | val 2.9524/0.107 f1 0.104 | best@13
+ep 020 | train 1.1344/0.582 | val 3.9793/0.096 f1 0.091 | best@13
+ep 023 | train 0.9936/0.634 | val 4.3514/0.109 f1 0.106 | best@23
+ep 030 | train 0.7394/0.732 | val 5.1608/0.103 f1 0.100 | best@23
+ep 035 | train 0.6264/0.773 | val 5.9668/0.112 f1 0.107 | best@35
+ep 040 | train 0.5278/0.813 | val 6.3382/0.103 f1 0.098 | best@35
+ep 050 | train 0.3979/0.868 | val 7.5663/0.091 f1 0.085 | best@35
+ep 060 | train 0.2681/0.920 | val 8.3460/0.095 f1 0.090 | best@35
+ep 061 | train 0.2523/0.926 | val 8.2682/0.119 f1 0.112 | best@61
+ep 070 | train 0.2503/0.925 | val 8.9565/0.083 f1 0.082 | best@61
+ep 080 | train 0.1744/0.943 | val 9.7624/0.090 f1 0.084 | best@61
+ep 090 | train 0.1448/0.958 | val 10.2044/0.090 f1 0.084 | best@61
+ep 100 | train 0.1027/0.969 | val 10.8929/0.096 f1 0.091 | best@61
+Early stopping at epoch 101.
+
+[rnn_F1_bp_lstm] train acc 0.926 | val acc/F1 0.1186/0.1119 | test acc/F1 0.1202/0.1192 | window test acc 0.058 | 28s
+
+
+
+### F2_bp_bigru
+feature=bandpower band=all X=(4044, 15, 70) split=group train/val/test=2796/624/624 device=cuda
+ep 001 | train 2.1948/0.125 | val 2.2150/0.114 f1 0.073 | best@1
+ep 002 | train 2.1654/0.155 | val 2.2311/0.133 f1 0.108 | best@2
+ep 006 | train 2.0489/0.237 | val 2.3245/0.125 f1 0.111 | best@6
+ep 010 | train 1.8752/0.313 | val 2.4854/0.091 f1 0.087 | best@6
+ep 020 | train 1.1244/0.599 | val 3.4821/0.111 f1 0.108 | best@6
+ep 023 | train 0.8644/0.702 | val 4.0633/0.114 f1 0.112 | best@23
+ep 025 | train 0.7480/0.744 | val 4.2387/0.117 f1 0.114 | best@25
+ep 029 | train 0.5234/0.815 | val 5.0608/0.123 f1 0.120 | best@29
+ep 030 | train 0.4893/0.832 | val 5.3401/0.125 f1 0.121 | best@30
+ep 040 | train 0.2311/0.922 | val 7.0427/0.111 f1 0.106 | best@30
+ep 050 | train 0.1477/0.952 | val 8.1036/0.120 f1 0.114 | best@30
+ep 051 | train 0.1266/0.961 | val 8.1137/0.127 f1 0.124 | best@51
+ep 056 | train 0.1264/0.960 | val 8.1660/0.133 f1 0.130 | best@56
+ep 060 | train 0.0860/0.971 | val 9.4088/0.103 f1 0.100 | best@56
+ep 070 | train 0.0583/0.983 | val 10.1628/0.109 f1 0.107 | best@56
+ep 080 | train 0.0903/0.969 | val 10.1655/0.115 f1 0.109 | best@56
+ep 090 | train 0.0439/0.987 | val 11.0065/0.120 f1 0.116 | best@56
+Early stopping at epoch 96.
+
+[rnn_F2_bp_bigru] train acc 0.960 | val acc/F1 0.1330/0.1295 | test acc/F1 0.1058/0.1042 | window test acc 0.135 | 30s
+
+
+
+### F3_bp_bigru_attn
+feature=bandpower band=all X=(4044, 15, 70) split=group train/val/test=2796/624/624 device=cuda
+ep 001 | train 2.1877/0.124 | val 2.2168/0.139 f1 0.098 | best@1
+ep 005 | train 2.0314/0.234 | val 2.3893/0.111 f1 0.107 | best@5
+ep 007 | train 1.9332/0.291 | val 2.4105/0.122 f1 0.115 | best@7
+ep 010 | train 1.7453/0.367 | val 2.6424/0.114 f1 0.110 | best@7
+ep 012 | train 1.5410/0.450 | val 2.8044/0.120 f1 0.116 | best@12
+ep 020 | train 0.8152/0.716 | val 4.1811/0.128 f1 0.126 | best@20
+ep 030 | train 0.3485/0.881 | val 6.5541/0.104 f1 0.098 | best@20
+ep 038 | train 0.2037/0.935 | val 7.7446/0.131 f1 0.128 | best@38
+ep 040 | train 0.2221/0.928 | val 8.0866/0.104 f1 0.101 | best@38
+ep 050 | train 0.1151/0.961 | val 9.4019/0.099 f1 0.100 | best@38
+ep 060 | train 0.0636/0.982 | val 9.6868/0.133 f1 0.134 | best@60
+ep 070 | train 0.0815/0.975 | val 10.5102/0.109 f1 0.108 | best@60
+ep 080 | train 0.0431/0.989 | val 10.7113/0.117 f1 0.114 | best@60
+ep 085 | train 0.0648/0.981 | val 10.7217/0.138 f1 0.137 | best@85
+ep 090 | train 0.0545/0.984 | val 11.5228/0.122 f1 0.118 | best@85
+ep 100 | train 0.0242/0.993 | val 11.8503/0.114 f1 0.111 | best@85
+ep 103 | train 0.0739/0.981 | val 11.6645/0.146 f1 0.142 | best@103
+ep 110 | train 0.0436/0.985 | val 11.7969/0.111 f1 0.109 | best@103
+ep 120 | train 0.0239/0.993 | val 12.1861/0.128 f1 0.127 | best@103
+ep 130 | train 0.0567/0.982 | val 12.5085/0.133 f1 0.128 | best@103
+ep 140 | train 0.0142/0.995 | val 13.4727/0.112 f1 0.110 | best@103
+Early stopping at epoch 143.
+
+[rnn_F3_bp_bigru_attn] train acc 0.981 | val acc/F1 0.1458/0.1420 | test acc/F1 0.1138/0.1130 | window test acc 0.096 | 49s
+
+
+
+### F4_crnn_all
+feature=signal band=all X=(4044, 128, 70) split=group train/val/test=2796/624/624 device=cuda
+ep 001 | train 2.1930/0.118 | val 2.2243/0.115 f1 0.068 | best@1
+ep 004 | train 2.1467/0.158 | val 2.2445/0.098 f1 0.081 | best@4
+ep 005 | train 2.1281/0.185 | val 2.2663/0.123 f1 0.095 | best@5
+ep 010 | train 2.0485/0.206 | val 2.3550/0.088 f1 0.074 | best@5
+ep 014 | train 1.9386/0.257 | val 2.4875/0.115 f1 0.097 | best@14
+ep 015 | train 1.9281/0.276 | val 2.4954/0.103 f1 0.102 | best@15
+ep 019 | train 1.8202/0.307 | val 2.6737/0.109 f1 0.103 | best@19
+ep 020 | train 1.8253/0.312 | val 2.6322/0.099 f1 0.091 | best@19
+ep 023 | train 1.7286/0.340 | val 2.7280/0.114 f1 0.107 | best@23
+ep 030 | train 1.5908/0.413 | val 2.7967/0.120 f1 0.113 | best@30
+ep 040 | train 1.4096/0.469 | val 3.2405/0.099 f1 0.092 | best@30
+ep 050 | train 1.2193/0.538 | val 3.6017/0.112 f1 0.110 | best@30
+ep 054 | train 1.1950/0.541 | val 3.5991/0.120 f1 0.115 | best@54
+ep 060 | train 1.1216/0.595 | val 3.6773/0.122 f1 0.118 | best@60
+ep 065 | train 1.0801/0.605 | val 3.9354/0.122 f1 0.119 | best@65
+ep 066 | train 1.0591/0.604 | val 3.7106/0.127 f1 0.122 | best@66
+ep 068 | train 1.0561/0.617 | val 3.8170/0.122 f1 0.123 | best@68
+ep 069 | train 1.0401/0.621 | val 3.8495/0.125 f1 0.126 | best@69
+ep 070 | train 0.9960/0.626 | val 3.8168/0.135 f1 0.127 | best@70
+ep 080 | train 0.9122/0.658 | val 4.1465/0.127 f1 0.125 | best@70
+ep 090 | train 0.8840/0.672 | val 4.3905/0.104 f1 0.100 | best@70
+ep 100 | train 0.8201/0.697 | val 4.6677/0.112 f1 0.107 | best@70
+ep 110 | train 0.7872/0.712 | val 4.6211/0.138 f1 0.134 | best@110
+ep 120 | train 0.7094/0.751 | val 5.0495/0.109 f1 0.109 | best@110
+ep 125 | train 0.7210/0.740 | val 4.9095/0.139 f1 0.136 | best@125
+ep 130 | train 0.7010/0.758 | val 4.9863/0.104 f1 0.105 | best@125
+ep 140 | train 0.6490/0.779 | val 4.9779/0.114 f1 0.113 | best@125
+ep 150 | train 0.6018/0.786 | val 5.1561/0.122 f1 0.122 | best@125
+ep 160 | train 0.5794/0.802 | val 5.2650/0.096 f1 0.094 | best@125
+Early stopping at epoch 165.
+
+[rnn_F4_crnn_all] train acc 0.740 | val acc/F1 0.1394/0.1358 | test acc/F1 0.1010/0.1006 | window test acc 0.077 | 77s
+
+
+
+### F5_crnn_gamma
+feature=signal band=gamma X=(4044, 128, 14) split=group train/val/test=2796/624/624 device=cuda
+ep 001 | train 2.1983/0.118 | val 2.1977/0.114 f1 0.043 | best@1
+ep 002 | train 2.1891/0.137 | val 2.2039/0.103 f1 0.048 | best@2
+ep 003 | train 2.1846/0.129 | val 2.2120/0.117 f1 0.059 | best@3
+ep 004 | train 2.1721/0.156 | val 2.2221/0.096 f1 0.073 | best@4
+ep 006 | train 2.1256/0.186 | val 2.2612/0.106 f1 0.094 | best@6
+ep 008 | train 2.0708/0.225 | val 2.3092/0.111 f1 0.099 | best@8
+ep 010 | train 2.0304/0.244 | val 2.4174/0.107 f1 0.080 | best@8
+ep 011 | train 1.9824/0.260 | val 2.4010/0.114 f1 0.106 | best@11
+ep 012 | train 1.9388/0.289 | val 2.4192/0.117 f1 0.112 | best@12
+ep 013 | train 1.9206/0.279 | val 2.4706/0.123 f1 0.115 | best@13
+ep 014 | train 1.8818/0.307 | val 2.4685/0.127 f1 0.116 | best@14
+ep 017 | train 1.8010/0.346 | val 2.5300/0.131 f1 0.128 | best@17
+ep 020 | train 1.7132/0.378 | val 2.7199/0.107 f1 0.096 | best@17
+ep 030 | train 1.4814/0.474 | val 2.9372/0.115 f1 0.112 | best@17
+ep 034 | train 1.4071/0.507 | val 3.0796/0.135 f1 0.130 | best@34
+ep 040 | train 1.2799/0.549 | val 3.4000/0.122 f1 0.117 | best@34
+ep 050 | train 1.1264/0.599 | val 3.6950/0.111 f1 0.107 | best@34
+ep 060 | train 1.0103/0.644 | val 3.9142/0.099 f1 0.098 | best@34
+ep 070 | train 0.9153/0.688 | val 3.9672/0.109 f1 0.107 | best@34
+Early stopping at epoch 74.
+
+[rnn_F5_crnn_gamma] train acc 0.507 | val acc/F1 0.1346/0.1296 | test acc/F1 0.1074/0.1034 | window test acc 0.115 | 33s
+
+
+
+### F6_bp_reg
+feature=bandpower band=all X=(4044, 15, 70) split=group train/val/test=2796/624/624 device=cuda
+ep 001 | train 2.1875/0.128 | val 2.2154/0.141 f1 0.099 | best@1
+ep 006 | train 2.0009/0.250 | val 2.3144/0.101 f1 0.101 | best@6
+ep 007 | train 1.9430/0.290 | val 2.3632/0.120 f1 0.113 | best@7
+ep 010 | train 1.7637/0.367 | val 2.5334/0.120 f1 0.113 | best@7
+ep 020 | train 0.9396/0.702 | val 3.2463/0.107 f1 0.104 | best@7
+ep 021 | train 0.8856/0.721 | val 3.4162/0.131 f1 0.131 | best@21
+ep 030 | train 0.5047/0.871 | val 3.7137/0.122 f1 0.119 | best@21
+ep 034 | train 0.4014/0.911 | val 3.6318/0.133 f1 0.131 | best@34
+ep 040 | train 0.3073/0.950 | val 3.8017/0.104 f1 0.101 | best@34
+ep 050 | train 0.2159/0.982 | val 3.5665/0.130 f1 0.126 | best@34
+ep 060 | train 0.1870/0.991 | val 3.4508/0.115 f1 0.113 | best@34
+ep 070 | train 0.1733/0.995 | val 3.4351/0.114 f1 0.111 | best@34
+Early stopping at epoch 74.
+
+[rnn_F6_bp_reg] train acc 0.911 | val acc/F1 0.1330/0.1313 | test acc/F1 0.1074/0.1075 | window test acc 0.038 | 30s
+
+
+
+### F7_bp_aug
+feature=bandpower band=all X=(4044, 15, 70) split=group train/val/test=2796/624/624 device=cuda
+ep 001 | train 2.1856/0.144 | val 2.2220/0.133 f1 0.098 | best@1
+ep 005 | train 2.0359/0.235 | val 2.3786/0.117 f1 0.102 | best@5
+ep 010 | train 1.7731/0.359 | val 2.6301/0.136 f1 0.127 | best@10
+ep 020 | train 0.9678/0.657 | val 3.9065/0.117 f1 0.117 | best@10
+ep 027 | train 0.6021/0.794 | val 4.9779/0.130 f1 0.131 | best@27
+ep 030 | train 0.4991/0.833 | val 5.6172/0.119 f1 0.115 | best@27
+ep 040 | train 0.2829/0.905 | val 7.1045/0.117 f1 0.114 | best@27
+ep 050 | train 0.2248/0.931 | val 7.5390/0.127 f1 0.120 | best@27
+ep 060 | train 0.1371/0.958 | val 8.4460/0.112 f1 0.110 | best@27
+Early stopping at epoch 67.
+
+[rnn_F7_bp_aug] train acc 0.794 | val acc/F1 0.1298/0.1313 | test acc/F1 0.1298/0.1291 | window test acc 0.154 | 24s
+
+
+
+### F8_bp_lr3e4
+feature=bandpower band=all X=(4044, 15, 70) split=group train/val/test=2796/624/624 device=cuda
+ep 001 | train 2.1992/0.109 | val 2.2040/0.131 f1 0.081 | best@1
+ep 002 | train 2.1832/0.152 | val 2.2058/0.149 f1 0.102 | best@2
+ep 010 | train 2.0701/0.229 | val 2.2926/0.095 f1 0.085 | best@2
+ep 020 | train 1.8695/0.311 | val 2.4485/0.096 f1 0.089 | best@2
+ep 025 | train 1.7086/0.385 | val 2.6064/0.114 f1 0.108 | best@25
+ep 030 | train 1.5407/0.440 | val 2.8200/0.091 f1 0.088 | best@25
+ep 040 | train 1.1457/0.592 | val 3.4727/0.090 f1 0.090 | best@25
+ep 050 | train 0.8221/0.706 | val 4.3094/0.091 f1 0.091 | best@25
+ep 056 | train 0.6731/0.762 | val 4.8499/0.106 f1 0.109 | best@56
+ep 060 | train 0.5929/0.789 | val 5.3367/0.095 f1 0.097 | best@56
+ep 062 | train 0.5392/0.813 | val 5.4188/0.111 f1 0.112 | best@62
+ep 067 | train 0.4656/0.842 | val 5.8284/0.120 f1 0.121 | best@67
+ep 070 | train 0.4473/0.842 | val 6.2533/0.093 f1 0.092 | best@67
+ep 080 | train 0.3394/0.886 | val 6.8997/0.115 f1 0.114 | best@67
+ep 090 | train 0.2439/0.920 | val 7.7871/0.103 f1 0.102 | best@67
+ep 100 | train 0.1775/0.948 | val 8.7352/0.099 f1 0.100 | best@67
+Early stopping at epoch 107.
+
+[rnn_F8_bp_lr3e4] train acc 0.842 | val acc/F1 0.1202/0.1207 | test acc/F1 0.1090/0.1087 | window test acc 0.077 | 37s
+
+
+
+### F9_bp_wide
+feature=bandpower band=all X=(4044, 15, 70) split=group train/val/test=2796/624/624 device=cuda
+ep 001 | train 2.1881/0.128 | val 2.2358/0.099 f1 0.080 | best@1
+ep 002 | train 2.1530/0.170 | val 2.2339/0.131 f1 0.115 | best@2
+ep 010 | train 1.8285/0.328 | val 2.5627/0.099 f1 0.095 | best@2
+ep 020 | train 0.8603/0.716 | val 4.2057/0.087 f1 0.087 | best@2
+ep 030 | train 0.3180/0.902 | val 7.0840/0.095 f1 0.092 | best@2
+ep 040 | train 0.1649/0.951 | val 8.7067/0.096 f1 0.095 | best@2
+Early stopping at epoch 42.
+
+[rnn_F9_bp_wide] train acc 0.170 | val acc/F1 0.1314/0.1154 | test acc/F1 0.0913/0.0739 | window test acc 0.077 | 15s
+
+
+
+### F3_bp_bigru_attn_s1
+feature=bandpower band=all X=(4044, 15, 70) split=group train/val/test=2796/624/624 device=cuda
+ep 001 | train 2.1892/0.128 | val 2.2182/0.125 f1 0.095 | best@1
+ep 002 | train 2.1523/0.179 | val 2.2369/0.146 f1 0.115 | best@2
+ep 010 | train 1.7301/0.374 | val 2.6882/0.111 f1 0.109 | best@2
+ep 020 | train 0.8507/0.697 | val 4.3570/0.096 f1 0.095 | best@2
+ep 030 | train 0.3374/0.887 | val 6.3419/0.122 f1 0.119 | best@30
+ep 040 | train 0.1734/0.949 | val 8.2632/0.111 f1 0.110 | best@30
+ep 042 | train 0.1394/0.955 | val 8.6068/0.127 f1 0.124 | best@42
+ep 050 | train 0.1135/0.970 | val 9.1728/0.106 f1 0.102 | best@42
+ep 060 | train 0.0962/0.969 | val 9.8403/0.111 f1 0.110 | best@42
+ep 070 | train 0.0632/0.982 | val 11.0831/0.099 f1 0.094 | best@42
+ep 080 | train 0.0404/0.989 | val 11.2644/0.120 f1 0.122 | best@42
+Early stopping at epoch 82.
+
+[rnn_F3_bp_bigru_attn_s1] train acc 0.955 | val acc/F1 0.1266/0.1245 | test acc/F1 0.0946/0.0936 | window test acc 0.096 | 28s
+
+
+
+### F3_bp_bigru_attn_s2
+feature=bandpower band=all X=(4044, 15, 70) split=group train/val/test=2796/624/624 device=cuda
+ep 001 | train 2.1942/0.122 | val 2.2339/0.101 f1 0.061 | best@1
+ep 002 | train 2.1518/0.176 | val 2.2507/0.123 f1 0.101 | best@2
+ep 010 | train 1.7204/0.385 | val 2.7493/0.096 f1 0.091 | best@2
+ep 016 | train 1.1339/0.605 | val 3.4926/0.104 f1 0.102 | best@16
+ep 020 | train 0.7493/0.739 | val 4.5130/0.106 f1 0.102 | best@16
+ep 022 | train 0.6502/0.774 | val 4.8302/0.109 f1 0.106 | best@22
+ep 030 | train 0.3342/0.889 | val 6.5846/0.098 f1 0.094 | best@22
+ep 036 | train 0.1926/0.940 | val 7.5241/0.115 f1 0.113 | best@36
+ep 040 | train 0.1894/0.938 | val 8.2041/0.095 f1 0.088 | best@36
+ep 050 | train 0.0991/0.970 | val 9.2515/0.107 f1 0.104 | best@36
+ep 060 | train 0.0876/0.979 | val 10.1483/0.106 f1 0.097 | best@36
+ep 064 | train 0.0500/0.984 | val 10.1144/0.123 f1 0.116 | best@64
+ep 070 | train 0.0558/0.980 | val 10.4122/0.096 f1 0.091 | best@64
+ep 080 | train 0.0541/0.984 | val 10.8745/0.130 f1 0.122 | best@80
+ep 083 | train 0.1116/0.972 | val 10.6436/0.130 f1 0.125 | best@83
+ep 090 | train 0.0312/0.991 | val 10.9202/0.099 f1 0.098 | best@83
+ep 100 | train 0.0500/0.985 | val 11.3235/0.103 f1 0.096 | best@83
+ep 110 | train 0.0614/0.980 | val 12.3991/0.098 f1 0.092 | best@83
+ep 120 | train 0.0346/0.991 | val 11.9625/0.099 f1 0.096 | best@83
+Early stopping at epoch 123.
+
+[rnn_F3_bp_bigru_attn_s2] train acc 0.972 | val acc/F1 0.1298/0.1253 | test acc/F1 0.1058/0.1014 | window test acc 0.058 | 42s
+
+
+
+### R1_leaky_best
+feature=bandpower band=all X=(4044, 15, 70) split=random train/val/test=2830/607/607 device=cuda
+ep 001 | train 2.1943/0.125 | val 2.1799/0.148 f1 0.107 | best@1
+ep 002 | train 2.1600/0.166 | val 2.1664/0.148 f1 0.134 | best@2
+ep 003 | train 2.1339/0.175 | val 2.1465/0.158 f1 0.138 | best@3
+ep 004 | train 2.1086/0.193 | val 2.1346/0.168 f1 0.166 | best@4
+ep 006 | train 2.0477/0.222 | val 2.1310/0.178 f1 0.172 | best@6
+ep 007 | train 2.0128/0.249 | val 2.1299/0.186 f1 0.178 | best@7
+ep 008 | train 1.9694/0.260 | val 2.1323/0.189 f1 0.183 | best@8
+ep 009 | train 1.9295/0.273 | val 2.1341/0.204 f1 0.196 | best@9
+ep 010 | train 1.8740/0.304 | val 2.1606/0.176 f1 0.177 | best@9
+ep 012 | train 1.7223/0.375 | val 2.2226/0.208 f1 0.202 | best@12
+ep 013 | train 1.6654/0.400 | val 2.2931/0.208 f1 0.207 | best@13
+ep 017 | train 1.3150/0.521 | val 2.5709/0.222 f1 0.219 | best@17
+ep 020 | train 1.0982/0.605 | val 2.8882/0.208 f1 0.206 | best@17
+ep 022 | train 0.9349/0.665 | val 3.1714/0.226 f1 0.224 | best@22
+ep 030 | train 0.5177/0.821 | val 4.2821/0.216 f1 0.212 | best@22
+ep 040 | train 0.2725/0.915 | val 5.5307/0.191 f1 0.188 | best@22
+ep 050 | train 0.1806/0.940 | val 6.6987/0.198 f1 0.196 | best@22
+ep 060 | train 0.1024/0.966 | val 7.4455/0.199 f1 0.196 | best@22
+Early stopping at epoch 62.
+
+[rnn_R1_leaky_best] train acc 0.665 | val acc/F1 0.2257/0.2239 | test acc/F1 0.1960/0.1936 | window test acc 0.248 | 22s
+
+
