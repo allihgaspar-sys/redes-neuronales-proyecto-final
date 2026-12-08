@@ -1,0 +1,28 @@
+{
+  "particion": "agrupada",
+  "img": 224,
+  "batch": 32,
+  "bloques": "effnetb0",
+  "norm": "bn(imagenet)",
+  "bn_momentum": 0.99,
+  "filtros": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "drop_esp": 0.0,
+  "drop_densa": 0.3,
+  "aug_contraste": 0.2,
+  "aug_brillo": 0.0,
+  "opt": "adam->adamw",
+  "lr": 0.001,
+  "wd": 1e-05,
+  "sched": "2 fases (const + coseno)",
+  "es_pat": 6,
+  "rl_pat": 3,
+  "class_weight": false,
+  "epocas": 28,
+  "semilla": 42,
+  "notas": "EfficientNetB0 ImageNet: 8 \u00e9p. cabeza (base congelada, Adam 1e-3) + 20 \u00e9p. ajuste fino de las \u00faltimas 60 capas (AdamW coseno 1e-4)"
+}

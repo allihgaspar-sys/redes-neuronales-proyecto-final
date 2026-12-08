@@ -1,0 +1,11 @@
+# Manifiesto de resultados CNN
+- figuras_informe/<id>_curvas.png y <id>_confusion_val.png -> una por corrida (b0, e1, e2, e3, e4, e5, b0_img, e4_img, a1_..., a6_...)
+- figuras_informe/comparacion_modelos_f1.png, comparacion_val_loss.png, ablaciones_delta_f1.png
+- figuras_informe/<final>_gradcam_err|stone|normal.png, <final>_errores_top10.png, e4_img_gradcam_err.png, e4_img_normal_stone.png
+- figuras_informe/grupos_pares_002.png, grupos_pares_004.png (evidencia del agrupamiento)
+- tablas/experiment_log.csv  -> bitácora (una fila por corrida: hiperparámetros, métricas, tiempo, GPU, notas)
+- tablas/tabla_modelos_principales.csv/.tex, tabla_ablaciones.csv, baselines_rf.csv
+- tablas/fuga_por_particion.csv (fuga por imagen vs agrupada), tabla_umbrales.csv, resumen_limpieza.csv, fondo_por_vista_clase.csv
+- tablas/<final>_errores_validation.csv, _pares_error.csv, _reporte_validation_{axial,coronal,normal_vs_stone}.csv
+- corridas/<id>/: mejor.keras, historial.csv, config.json, tiempos.json, pred_validation.npz, reporte_validation.csv, confusion_validation.csv
+- particiones.csv (agrupada e imagen), entorno.json

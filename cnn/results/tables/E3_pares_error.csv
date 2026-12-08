@@ -1,0 +1,12 @@
+real,pred,n,pct_de_la_clase_real
+tumor,normal,55,13.2
+cyst,stone,54,8.4
+stone,normal,34,10.5
+normal,stone,26,4.9
+stone,cyst,22,6.8
+normal,tumor,6,1.1
+tumor,cyst,6,1.4
+cyst,tumor,3,0.5
+stone,tumor,2,0.6
+cyst,normal,1,0.2
+tumor,stone,1,0.2

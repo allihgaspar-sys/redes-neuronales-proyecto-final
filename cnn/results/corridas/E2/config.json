@@ -1,0 +1,28 @@
+{
+  "particion": "agrupada",
+  "img": 224,
+  "batch": 32,
+  "bloques": "simple",
+  "norm": "bn",
+  "bn_momentum": 0.99,
+  "filtros": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "drop_esp": 0.0,
+  "drop_densa": 0.5,
+  "aug_contraste": 0.0,
+  "aug_brillo": 0.0,
+  "opt": "adam",
+  "lr": 0.001,
+  "wd": 0.0,
+  "sched": "plateau",
+  "es_pat": 7,
+  "rl_pat": 3,
+  "class_weight": false,
+  "epocas": 50,
+  "semilla": 42,
+  "notas": "R\u00e9plica exacta de B0: mide el ruido de ejecuci\u00f3n en GPU"
+}

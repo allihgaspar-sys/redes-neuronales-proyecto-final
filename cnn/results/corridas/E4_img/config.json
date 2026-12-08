@@ -1,0 +1,28 @@
+{
+  "particion": "imagen",
+  "img": 224,
+  "batch": 32,
+  "bloques": "doble",
+  "norm": "gn",
+  "bn_momentum": 0.99,
+  "filtros": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "drop_esp": 0.1,
+  "drop_densa": 0.4,
+  "aug_contraste": 0.1,
+  "aug_brillo": 0.0,
+  "opt": "adamw",
+  "lr": 0.0005,
+  "wd": 0.0001,
+  "sched": "plateau",
+  "es_pat": 12,
+  "rl_pat": 5,
+  "class_weight": false,
+  "epocas": 50,
+  "semilla": 42,
+  "notas": "E4 con partici\u00f3n por imagen (con fuga)"
+}

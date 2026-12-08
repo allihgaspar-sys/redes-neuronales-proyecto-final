@@ -1,0 +1,28 @@
+{
+  "particion": "agrupada",
+  "img": 224,
+  "batch": 32,
+  "bloques": "doble",
+  "norm": "gn",
+  "bn_momentum": 0.99,
+  "filtros": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "drop_esp": 0.1,
+  "drop_densa": 0.4,
+  "aug_contraste": 0.4,
+  "aug_brillo": 0.3,
+  "opt": "adamw",
+  "lr": 0.0005,
+  "wd": 0.0001,
+  "sched": "cosine",
+  "es_pat": 15,
+  "rl_pat": 3,
+  "class_weight": false,
+  "epocas": 50,
+  "semilla": 42,
+  "notas": "E4 + contraste 0.4 / brillo 0.3 + lr coseno (sin RLROP), ES 15"
+}

@@ -1,0 +1,10 @@
+{
+  "fecha": "2026-12-08T00:23:13",
+  "gpu": "Tesla T4",
+  "tensorflow": "2.21.0",
+  "keras": "3.15.1",
+  "python": "3.13.16",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "version_codigo": "cnn_entrega3_v1"
+}

@@ -1,0 +1,5 @@
+base_id,n,val_acc,val_acc_sd,f1_macro,f1_sd,val_loss,train_acc,mejor_epoca,tiempo_min,brecha_train_val,delta_f1_vs_A0,delta_acc_vs_A0
+A0_corto,1,0.7714,,0.7537,,0.5236,0.7457,19.0,34.6,-0.0257,0.0,0.0
+A1_batchnorm,1,0.8716,,0.8606,,0.2972,0.8481,19.0,29.8,-0.0235,0.1069,0.1002
+A2_sin_fotometrico,1,0.7677,,0.7375,,0.5866,0.6985,7.0,21.8,-0.0692,-0.0162,-0.0037
+A3_lr_constante,1,0.8001,,0.7859,,0.4546,0.7951,22.0,34.6,-0.005,0.0321,0.0287

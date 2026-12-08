@@ -1,0 +1,28 @@
+{
+  "particion": "agrupada",
+  "img": 224,
+  "batch": 32,
+  "bloques": "doble",
+  "norm": "bn",
+  "bn_momentum": 0.9,
+  "filtros": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "drop_esp": 0.0,
+  "drop_densa": 0.3,
+  "aug_contraste": 0.0,
+  "aug_brillo": 0.0,
+  "opt": "adam",
+  "lr": 0.0003,
+  "wd": 0.0,
+  "sched": "plateau",
+  "es_pat": 12,
+  "rl_pat": 5,
+  "class_weight": false,
+  "epocas": 50,
+  "semilla": 1,
+  "notas": "Doble convoluci\u00f3n por bloque sin bias, BN momentum 0.9, Dropout 0.3"
+}

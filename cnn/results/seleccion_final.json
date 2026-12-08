@@ -1,0 +1,31 @@
+{
+  "familia": "E3",
+  "checkpoint": "E3",
+  "criterio": "mayor F1 macro de validaci\u00f3n (media entre semillas)",
+  "candidatos": [
+    {
+      "base_id": "E3",
+      "mean": 0.8476,
+      "std": 0.0489,
+      "count": 3
+    },
+    {
+      "base_id": "E4",
+      "mean": 0.8004,
+      "std": NaN,
+      "count": 1
+    },
+    {
+      "base_id": "E5",
+      "mean": 0.8128,
+      "std": NaN,
+      "count": 1
+    },
+    {
+      "base_id": "TL_effnetb0",
+      "mean": 0.8135,
+      "std": NaN,
+      "count": 1
+    }
+  ]
+}
