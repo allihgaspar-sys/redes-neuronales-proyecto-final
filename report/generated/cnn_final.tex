@@ -1,0 +1,13 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Modelo & $n$ & F1 val & Acc. test & F1 test & Parám. & GMACs & Entr. (min) & ms/img \\
+\midrule
+RF histograma & 1 & -- & 0.796 & 0.764 & -- & -- & -- & -- \\
+B0 (base E1) & 1 & 0.673 & 0.741 & 0.739 & 0.42 M & 0.74 & 9.6 & 3.77 \\
+E1 (lr 3e-4) & 1 & 0.771 & 0.714 & 0.676 & 0.42 M & 0.74 & 5.5 & 3.70 \\
+E4 (GroupNorm + AdamW) & 1 & 0.800 & 0.759 & 0.742 & 1.21 M & 2.59 & 66.9 & 5.46 \\
+E5 (E4 + fotom. + coseno) & 1 & 0.813 & 0.821 & 0.803 & 1.21 M & 2.59 & 63.0 & 5.54 \\
+\textbf{E3 (doble conv. + BN)} & 3 & 0.848 $\pm$ 0.049 & 0.863 $\pm$ 0.026 & 0.858 $\pm$ 0.026 & 1.21 M & 2.59 & 34.1 & 4.42 \\
+EfficientNetB0 (TL) & 1 & 0.814 & 0.880 & 0.877 & 4.05 M & 0.38 & 8.2 & 4.94 \\
+\bottomrule
+\end{tabular}

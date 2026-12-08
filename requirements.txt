@@ -1,0 +1,10 @@
+# Entorno usado: Google Colab (Python 3.12, GPU T4/L4). Versiones exactas de la CNN en cnn/results/entorno.json.
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+matplotlib>=3.8
+pillow>=10.0
+tensorflow>=2.16      # línea CNN (Keras 3)
+torch>=2.2            # línea RNN
+tabulate>=0.9         # EXPERIMENT_LOG.md

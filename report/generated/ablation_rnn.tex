@@ -1,0 +1,32 @@
+\begin{tabular}{p{1.9cm}p{4.6cm}rrrrrr}
+\toprule
+Exp. & Cambio & Acc. train & F1 val & $\Delta$ F1 vs A0 & F1 test & Parám. & s \\
+\midrule
+A0\_baseline & baseline LSTM(64,32) & -- & 0.023 & -- & 0.023 & 34.4k & 5 \\
+A1\_bilstm & +Bidireccional & -- & 0.064 & +0.041 & 0.042 & 84.8k & 9 \\
+A2\_gru & LSTM->GRU & -- & 0.083 & +0.060 & 0.075 & 26.1k & 7 \\
+A3\_meanpool & +mean pooling temporal & -- & 0.023 & +0.000 & 0.023 & 34.4k & 5 \\
+A4\_wider & hidden 64,32 -> 128,64 & -- & 0.053 & +0.030 & 0.056 & 125.8k & 12 \\
+A5\_dropout5 & dropout 0.3 -> 0.5 & -- & 0.023 & +0.000 & 0.023 & 34.4k & 6 \\
+B1\_raw & banda gamma -> raw (sin media) & -- & 0.052 & +0.029 & 0.047 & 34.4k & 5 \\
+B2\_allbands & banda gamma -> 5 bandas (70 canales) & -- & 0.026 & +0.003 & 0.028 & 48.7k & 6 \\
+C1\_combined & BiLSTM+coseno+clip+LS+aug+wd & -- & 0.045 & +0.022 & 0.029 & 84.8k & 10 \\
+F0\_fix\_lstm & baseline LSTM(64,32) + entrenamiento corregido (lote 64, 200 ép., ES por F1 val) & 0.213 & 0.109 & +0.086 & 0.103 & 34.4k & 21 \\
+F1\_bp\_lstm & F0 + entrada: secuencia de log-potencia por banda (70x15) & 0.926 & 0.112 & +0.089 & 0.119 & 48.7k & 28 \\
+F2\_bp\_bigru & F1 + BiGRU & 0.960 & 0.130 & +0.107 & 0.104 & 85.7k & 30 \\
+F3\_bp\_bigru\_attn & F2 + pooling por atención & 0.981 & 0.142 & +0.119 & 0.113 & 87.8k & 49 \\
+F4\_call & CRNN (Conv1d x2 + BiGRU + atención), 5 bandas crudas & 0.740 & 0.136 & +0.113 & 0.101 & 145.9k & 77 \\
+F5\_cgamma & F4 con solo banda gamma & 0.507 & 0.130 & +0.107 & 0.103 & 120.8k & 33 \\
+F6\_bp\_reg & F3 + AdamW wd 1e-2, LS 0.1, coseno, clipping & 0.911 & 0.131 & +0.109 & 0.107 & 87.8k & 30 \\
+F7\_bp\_aug & F3 + aumento (ruido, escala, desplazamiento) & 0.794 & 0.131 & +0.109 & 0.129 & 87.8k & 24 \\
+F8\_bp\_lr3e4 & F3 con lr 3e-4 & 0.842 & 0.121 & +0.098 & 0.109 & 87.8k & 37 \\
+F9\_bp\_wide & F3 con capas 128,64 y dropout 0.5 & 0.170 & 0.115 & +0.093 & 0.074 & 285.8k & 15 \\
+R0\_leaky & Protocolo E1: split aleatorio (con fuga) & -- & 0.049 & ref. & 0.044 & 34.4k & 5 \\
+R1\_leaky\_best & Mejor config. con partición aleatoria (con fuga) & 0.665 & 0.224 & ref. & 0.194 & 87.8k & 22 \\
+T1\_adamw & +AdamW (wd 1e-2) & -- & 0.023 & +0.000 & 0.023 & 34.4k & 5 \\
+T2\_cosine & +scheduler coseno & -- & 0.023 & +0.000 & 0.023 & 34.4k & 5 \\
+T3\_clip & +gradient clipping 1.0 & -- & 0.023 & +0.000 & 0.023 & 34.4k & 5 \\
+T4\_labelsmooth & +label smoothing 0.1 & -- & 0.023 & +0.000 & 0.023 & 34.4k & 6 \\
+T5\_augment & +augmentation (ruido/escala/shift) & -- & 0.041 & +0.018 & 0.036 & 34.4k & 5 \\
+\bottomrule
+\end{tabular}

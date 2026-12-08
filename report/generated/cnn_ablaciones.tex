@@ -1,0 +1,10 @@
+\begin{tabular}{llrrrr}
+\toprule
+Exp. & Cambio & Acc. val & F1 val & $\Delta$F1 & min \\
+\midrule
+A0\_corto & Referencia: E5 con 25 ép. (GN, fotom., coseno, AdamW) & 0.771 & 0.754 & -- & 34.6 \\
+A1\_batchnorm & GroupNorm $\to$ BatchNorm & 0.872 & 0.861 & +0.107 & 29.8 \\
+A2\_sin\_fotometrico & Sin aumento de contraste/brillo & 0.768 & 0.738 & -0.016 & 21.8 \\
+A3\_lr\_constante & Coseno $\to$ lr constante & 0.800 & 0.786 & +0.032 & 34.6 \\
+\bottomrule
+\end{tabular}

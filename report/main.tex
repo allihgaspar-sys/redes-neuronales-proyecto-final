@@ -1,0 +1,398 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs,graphicx,amsmath,amssymb,float,caption,subcaption,xcolor,array,tabularx,enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{setspace}\setstretch{1.06}
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf}
+\setlist{nosep,leftmargin=1.4em}
+\emergencystretch=2em
+
+% ---------------- datos de portada (editar) ----------------
+\newcommand{\Autor}{Entrega3\_Proyecto\_Final\_NN}
+\newcommand{\Matricula}{252461}
+\newcommand{\Profesor}{Andras Takacs}
+\newcommand{\Institucion}{Universidad Autónoma de Querétaro, MCIA}
+\newcommand{\Repo}{\url{https://github.com/allihgaspar-sys/redes-neuronales-proyecto-final}}
+
+% ---------------- ayudas ----------------
+\newcommand{\safeinput}[1]{\IfFileExists{generated/#1}{\input{generated/#1}}{\textcolor{red}{[falta generated/\detokenize{#1}]}}}
+\newcommand{\safefig}[2]{\IfFileExists{figures/#1}{\includegraphics[#2]{#1}}{\fbox{\parbox{0.8\linewidth}{\centering\small\textcolor{red}{[falta la figura \detokenize{#1}]}}}}}
+\newcommand{\tablefit}[1]{\resizebox{\linewidth}{!}{\safeinput{#1}}}
+\newcommand{\cita}[1]{(\csname cite@#1\endcsname)}
+\newcommand{\citat}[1]{\csname citet@#1\endcsname}
+\makeatletter
+\newcommand{\refdef}[3]{\expandafter\def\csname cite@#1\endcsname{#2}\expandafter\def\csname citet@#1\endcsname{#3}}
+\makeatother
+\refdef{lara}{Lara Arellano et al., s.\,f.}{Lara Arellano et al.\ (s.\,f.)}
+\refdef{islam}{Islam et al., 2022}{Islam et al.\ (2022)}
+\refdef{kapoor}{Kapoor y Narayanan, 2023}{Kapoor y Narayanan (2023)}
+\refdef{hochreiter}{Hochreiter y Schmidhuber, 1997}{Hochreiter y Schmidhuber (1997)}
+\refdef{cho}{Cho et al., 2014}{Cho et al.\ (2014)}
+\refdef{bahdanau}{Bahdanau et al., 2015}{Bahdanau et al.\ (2015)}
+\refdef{loshchilov}{Loshchilov y Hutter, 2019}{Loshchilov y Hutter (2019)}
+\refdef{sgdr}{Loshchilov y Hutter, 2017}{Loshchilov y Hutter (2017)}
+\refdef{ioffe}{Ioffe y Szegedy, 2015}{Ioffe y Szegedy (2015)}
+\refdef{wu}{Wu y He, 2018}{Wu y He (2018)}
+\refdef{he}{He et al., 2016}{He et al.\ (2016)}
+\refdef{tan}{Tan y Le, 2019}{Tan y Le (2019)}
+\refdef{selvaraju}{Selvaraju et al., 2017}{Selvaraju et al.\ (2017)}
+\refdef{breiman}{Breiman, 2001}{Breiman (2001)}
+\refdef{mitchell}{Mitchell et al., 2019}{Mitchell et al.\ (2019)}
+\refdef{efron}{Efron y Tibshirani, 1993}{Efron y Tibshirani (1993)}
+\refdef{kingma}{Kingma y Ba, 2015}{Kingma y Ba (2015)}
+\refdef{paszke}{Paszke et al., 2019}{Paszke et al.\ (2019)}
+\refdef{abadi}{Abadi et al., 2016}{Abadi et al.\ (2016)}
+\refdef{lawhern}{Lawhern et al., 2018}{Lawhern et al.\ (2018)}
+
+% ---------------- cifras generadas (RNN: analyze.py; CNN: make_cnn_tables.py) ----------------
+\IfFileExists{generated/macros.tex}{\input{generated/macros.tex}}{}
+\IfFileExists{generated/cnn_macros.tex}{\input{generated/cnn_macros.tex}}{}
+\providecommand{\CnnFinalFam}{\textbf{??}}\providecommand{\CnnFinalId}{\textbf{??}}\providecommand{\CnnFinalAcc}{\textbf{??}}
+\providecommand{\CnnFinalF}{\textbf{??}}\providecommand{\CnnFinalAccCI}{\textbf{??}}\providecommand{\CnnFinalFCI}{\textbf{??}}
+\providecommand{\CnnFamAcc}{\textbf{??}}\providecommand{\CnnFamF}{\textbf{??}}\providecommand{\CnnFamValF}{\textbf{??}}\providecommand{\CnnFamN}{\textbf{??}}
+\providecommand{\CnnNErr}{\textbf{??}}\providecommand{\CnnNTest}{\textbf{??}}\providecommand{\CnnTopErr}{\textbf{??}}
+\providecommand{\CnnRfAcc}{\textbf{??}}\providecommand{\CnnRfF}{\textbf{??}}
+\providecommand{\CnnEthreeAcc}{\textbf{??}}\providecommand{\CnnEthreeF}{\textbf{??}}\providecommand{\CnnEthreeValF}{\textbf{??}}\providecommand{\CnnEthreeN}{\textbf{??}}
+\providecommand{\CnnEthreeParams}{\textbf{??}}\providecommand{\CnnEthreeMs}{\textbf{??}}\providecommand{\CnnEthreeMin}{\textbf{??}}\providecommand{\CnnEthreeGmacs}{\textbf{??}}
+\providecommand{\CnnTlAcc}{\textbf{??}}\providecommand{\CnnTlF}{\textbf{??}}\providecommand{\CnnTlValF}{\textbf{??}}
+\providecommand{\CnnTlParams}{\textbf{??}}\providecommand{\CnnTlMs}{\textbf{??}}\providecommand{\CnnTlMin}{\textbf{??}}\providecommand{\CnnTlGmacs}{\textbf{??}}
+
+\begin{document}
+% =====================================================================================
+\begin{titlepage}\centering\vspace*{1.5cm}
+{\large \Institucion\par}\vspace{0.4cm}
+{\large MCI16-415 --- Redes Neuronales y Aprendizaje Profundo\par}\vspace{2cm}
+{\LARGE\bfseries Redes convolucionales y recurrentes bajo un protocolo de evaluación sin fuga:\\[4pt]
+clasificación de tomografías renales y de habla imaginada en EEG\par}\vspace{1.2cm}
+{\large Trabajo final --- Entrega 3 (semana 20): informe técnico\par}\vspace{2.5cm}
+{\large \Autor\par}\vspace{2pt}{\Matricula\par}\vspace{0.6cm}
+{Profesor: \Profesor\par}\vspace{1cm}
+{7 de diciembre de 2026\par}
+\vfill{\small Código, bitácoras y modelos: \Repo}
+\end{titlepage}
+
+\begin{abstract}\noindent
+Se presentan dos clasificadores profundos evaluados con un mismo principio: \emph{ninguna muestra casi idéntica puede aparecer a ambos
+lados de la partición}. (i)~Una red convolucional (CNN) clasifica cortes de tomografía computarizada (TC) renal en cuatro clases
+(quiste, normal, cálculo, tumor). Tras eliminar 1\,225 duplicados exactos y agrupar casi-duplicados con \emph{embeddings} de ResNet50,
+el modelo final (\CnnFinalFam) obtiene en el conjunto de prueba, evaluado una sola vez, una exactitud de \CnnFinalAcc{} (IC\,95\,\%
+\CnnFinalAccCI) y un F1 macro de \CnnFinalF{}, frente a \CnnRfAcc{} de un Random Forest sobre histogramas de intensidad.
+(ii)~Una red recurrente (RNN) clasifica fragmentos de 1~s de EEG de habla imaginada (EEGIS, 9 clases, azar 0.111). Se identificó y corrigió
+un fallo de optimización de la entrega anterior: la exactitud de entrenamiento pasó de $\approx$0.12 a \RnnBestTrainAcc. Aun así, en
+ventanas de 8~s nunca vistas el mejor modelo (BiGRU con atención sobre potencia por banda) obtiene \RnnBestTestAcc{} de exactitud y
+0.103\,$\pm$\,0.010 de F1 macro en tres semillas, indistinguible del azar, mientras que con la partición aleatoria (con fuga) el mismo
+modelo llega a \RnnLeakyTestAcc. El trabajo documenta 32 corridas RNN y las corridas CNN en bitácoras reproducibles.
+\end{abstract}
+\tableofcontents\newpage
+
+% =====================================================================================
+\section{Introducción}
+Las redes convolucionales y recurrentes son las arquitecturas de referencia para datos con estructura espacial y temporal,
+respectivamente. Su desempeño reportado, sin embargo, depende tanto del modelo como del \emph{protocolo de evaluación}: cuando
+muestras casi idénticas quedan repartidas entre entrenamiento y prueba, la métrica mide memorización y no generalización
+\cita{kapoor}. Este riesgo es especialmente alto en los dos dominios de este trabajo. En TC, cortes contiguos de un mismo estudio son
+casi indistinguibles; en EEG, los fragmentos se obtienen con ventanas solapadas de una misma grabación.
+
+El proyecto se desarrolló en tres entregas. La primera construyó modelos base con particiones aleatorias. La segunda detectó fuga
+de datos en ambos conjuntos y rediseñó las particiones. Esta tercera entrega consolida los modelos finales, los evalúa una única vez en
+prueba, cuantifica la variabilidad entre semillas y analiza los compromisos entre exactitud y costo computacional.
+
+\subsection{Objetivos}
+\textbf{General.} Diseñar, optimizar y evaluar de forma reproducible una CNN y una RNN para dos problemas de clasificación médica y
+neurofisiológica, con un protocolo libre de fuga de datos.
+
+\noindent\textbf{Específicos.}
+\begin{enumerate}
+\item Construir particiones agrupadas (casi-duplicados en TC; ventanas de 8~s en EEG) y medir cuánto sobrestima la partición aleatoria.
+\item Mejorar los modelos base con cambios de arquitectura, regularización y entrenamiento evaluados por ablación y con varias semillas.
+\item Comparar contra baselines clásicos (Random Forest) y, en la CNN, contra transferencia de aprendizaje (EfficientNetB0).
+\item Reportar desempeño en prueba con intervalos de confianza, costo (parámetros, MACs, tiempo) y análisis de errores.
+\end{enumerate}
+
+% =====================================================================================
+\section{Conjuntos de datos}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{lXX}\toprule
+ & \textbf{TC renal (CNN)} & \textbf{EEGIS (RNN)}\\\midrule
+Fuente & Conjunto público de TC renal de cuatro clases \cita{islam} & EEG de habla imaginada \cita{lara}\\
+Unidad & Corte 2D (JPG), redimensionado a $224\times224$ & Fragmento de 1~s: $128$ muestras $\times$ 14 canales (Emotiv EPOC+, 128~Hz)\\
+Clases & cyst, normal, stone, tumor & Reposo y 8 palabras en español (Ayuda, Baño, Dolor, Gracias, Hambre, No, Sed, Sí)\\
+Tamaño & 11\,756 recibidas; 10\,531 únicas & 4\,044 fragmentos; 337 ventanas de 8~s; 10 participantes\\
+Desbalance & Moderado (stone es la clase menor) & Leve (372--504 por clase); azar $=1/9=0.111$\\
+Fuga detectada & Cortes casi idénticos del mismo estudio & 48 muestras solapadas entre fragmentos consecutivos\\
+Partición final & Agrupada: 6\,558 / 1\,916 / 2\,057 & Por ventana: 2\,796 / 624 / 624 (233 / 52 / 52 ventanas)\\
+Identificador de sujeto & No disponible & No disponible\\\bottomrule
+\end{tabularx}
+\caption{Resumen de los dos conjuntos de datos (entrenamiento / validación / prueba).}\label{tab:datos}\end{table}
+
+\subsection{TC renal: limpieza y agrupamiento de casi-duplicados}
+Un \emph{hash} SHA-256 de los píxeles detectó 1\,225 duplicados exactos (ninguno con etiquetas en conflicto), que se excluyeron.
+Para los casi-duplicados se extrajeron \emph{embeddings} de ResNet50 preentrenada \cita{he}, se calcularon los 10 vecinos más cercanos
+por distancia coseno y se unieron en un grafo los pares con distancia $\le 0.04$; las componentes conexas definen 3\,431 grupos
+(el mayor, de 173 cortes). El umbral se eligió inspeccionando pares (Fig.~\ref{fig:pares}): a 0.05 ya aparecen pares de clases distintas.
+La partición se hizo con \texttt{StratifiedGroupKFold}, estratificando por clase y vista (axial/coronal) y sin grupos compartidos.
+La Tabla~\ref{tab:fuga-cnn} cuantifica el efecto: con partición por imagen, el 45.5\,\% de la validación tiene un casi-duplicado en
+entrenamiento y un Random Forest de histogramas alcanza 0.949 de exactitud; con la partición agrupada baja a 0.819.
+
+\begin{table}[H]\centering\small\safeinput{cnn_fuga.tex}
+\caption{Fuga por tipo de partición (validación). Un clasificador de histogramas sin información espacial basta para 0.95 cuando hay fuga.}\label{tab:fuga-cnn}\end{table}
+\begin{figure}[H]\centering\safefig{grupos_pares_004.png}{width=.85\linewidth}
+\caption{Pares de cortes a distancia coseno $\approx0.04$: son el mismo estudio con desplazamientos mínimos.}\label{fig:pares}\end{figure}
+
+\subsection{EEGIS: estructura de ventanas}
+Cada registro de 8~s (1\,024 muestras) se dividió en 12 fragmentos de 128 muestras con 48 de solapamiento. Se verificó en los archivos
+crudos que las últimas 48 muestras del fragmento $i$ coinciden con las primeras 48 del $i{+}1$, salvo cada 12 fragmentos. Con la partición
+aleatoria de la primera entrega, el 87.8\,\% de los fragmentos de prueba tenía un vecino solapado en entrenamiento. La partición final
+asigna ventanas completas, estratificadas por clase, a un único subconjunto. Se usan las bandas filtradas que distribuye el conjunto
+(delta, theta, alfa, beta, gamma) y la señal cruda; la normalización z-score por canal se estima solo con entrenamiento.
+
+% =====================================================================================
+\section{Metodología}
+\subsection{Protocolo común}
+\begin{itemize}
+\item \textbf{Selección solo con validación.} Todas las decisiones (arquitectura, hiperparámetros, modelo final) usan F1 macro de validación.
+El conjunto de prueba se evaluó una única vez por modelo, al final, después de fijar la selección (\texttt{seleccion\_final.json}).
+\item \textbf{Métricas.} Exactitud y F1 macro (sensible al desbalance). En prueba se reportan intervalos de confianza al 95\,\% por
+\emph{bootstrap} no paramétrico con 1\,000 remuestreos \cita{efron}.
+\item \textbf{Reproducibilidad.} Semillas fijas (42, 1, 2), \emph{kernels} deterministas, configuración e historial por corrida, una fila
+por corrida en la bitácora (fecha, versión del código, semilla, hiperparámetros, métricas, tiempo) y ejecución reanudable en Colab.
+\item \textbf{Baselines clásicos.} Random Forest \cita{breiman} sobre rasgos simples: histogramas de intensidad (TC) y potencia media por banda
+y canal (EEG), con la misma partición.
+\end{itemize}
+
+\subsection{CNN}
+\paragraph{Modelos.} Todos comparten aumento geométrico dentro del modelo (rotación $\pm$5\,\%, zoom 10\,\%, traslación 5\,\%), entrada
+$224\times224$, lote 32 y parada temprana sobre la pérdida de validación con restauración del mejor punto.
+\begin{itemize}
+\item \textbf{B0} (base de la entrega 1): 4 bloques Conv(3$\times$3)--BN--ReLU--MaxPool (32--256 filtros), GAP, Densa(128), Dropout 0.5; Adam $10^{-3}$ \cita{kingma}.
+\item \textbf{E3}: dos convoluciones sin sesgo por bloque, BatchNorm \cita{ioffe} con \emph{momentum} 0.9, Dropout 0.3, lr $3\times10^{-4}$ con
+ReduceLROnPlateau.
+\item \textbf{E4/E5}: GroupNorm \cita{wu}, SpatialDropout 0.1, AdamW \cita{loshchilov}; E5 añade contraste/brillo y decaimiento coseno \cita{sgdr}.
+\item \textbf{EfficientNetB0} \cita{tan} preentrenada en ImageNet: 8 épocas entrenando solo la cabeza (Adam $10^{-3}$) y 20 épocas de ajuste fino de
+las últimas 60 capas (AdamW, coseno desde $10^{-4}$, BatchNorm congelada).
+\end{itemize}
+\paragraph{Experimentos.} Comparación de modelos con la misma partición; ablaciones de un factor sobre E5 en régimen corto (25 épocas);
+tres semillas para E3; análisis de errores y Grad-CAM \cita{selvaraju}. Implementación en TensorFlow/Keras \cita{abadi}.
+
+\subsection{RNN}
+\paragraph{Diagnóstico de la entrega anterior.} Las 19 corridas de la entrega 2 tenían pérdida de entrenamiento $\approx2.19\approx\ln 9$ y
+exactitud de entrenamiento $\approx$0.12, incluso con la partición con fuga, donde un Random Forest obtenía 0.33. El modelo no ajustaba
+ni los datos de entrenamiento: con lote 512 había solo $\approx6$ pasos de gradiente por época y la parada temprana cortaba en 30--50 épocas.
+Por tanto, aquel resultado no probaba ausencia de señal.
+\paragraph{Cambios de la entrega 3.}
+\begin{itemize}
+\item \textbf{Entrenamiento:} lote 64 ($\approx44$ pasos por época), hasta 200 épocas, paciencia 40 y selección por F1 macro de validación.
+\item \textbf{Representación:} además de la señal filtrada, una secuencia de \emph{log}-potencia de corto plazo (ventana de 16 muestras,
+paso 8) de las 5 bandas $\times$ 14 canales: $15$ pasos $\times$ 70 rasgos.
+\item \textbf{Arquitecturas:} LSTM \cita{hochreiter}, BiGRU \cita{cho}, \emph{pooling} por atención aditiva \cita{bahdanau} y una CRNN con dos
+convoluciones temporales (kernel 7, paso 2) antes de la BiGRU, en la línea de los modelos convolucionales para EEG \cita{lawhern}.
+\item \textbf{Regularización:} AdamW, \emph{label smoothing}, coseno, recorte de gradiente y aumento (ruido, escala por canal, desplazamiento).
+\item \textbf{Evaluación por ventana:} voto suave de los 12 fragmentos de cada ventana de 8~s.
+\item \textbf{Controles:} la mejor configuración se reentrena con la partición aleatoria (con fuga) para comprobar que el modelo es capaz de
+aprender, y con dos semillas adicionales.
+\end{itemize}
+Implementación en PyTorch \cita{paszke}; los MACs se cuentan analíticamente por capa.
+
+% =====================================================================================
+\section{Resultados: CNN}
+\subsection{Comparación de modelos y prueba final}
+La Tabla~\ref{tab:cnn-final} resume la comparación en la partición agrupada; $n$ es el número de semillas. El modelo final se eligió por
+el mayor F1 macro medio de validación: \textbf{\CnnFinalFam}. Su \emph{checkpoint} \texttt{\CnnFinalId} obtiene en prueba una exactitud de
+\CnnFinalAcc{} (IC\,95\,\% \CnnFinalAccCI) y un F1 macro de \CnnFinalF{} (IC\,95\,\% \CnnFinalFCI). Sobre las \CnnFamN{} semillas, la familia
+logra \CnnFamAcc{} de exactitud y \CnnFamF{} de F1 macro: 6.7 puntos de exactitud y 9.4 de F1 por encima del Random Forest de histogramas
+(\CnnRfAcc{} y \CnnRfF), cuyo intervalo de confianza no se solapa con el de E3.
+
+Tres observaciones matizan este resultado.
+\textbf{(i) Varianza entre semillas.} En validación, E3 obtuvo 0.881, 0.871 y 0.791 de F1 macro; la tercera semilla quedó casi 9 puntos por debajo.
+La cifra de la entrega 2 (0.881) correspondía a una semilla favorable, y el ruido real entre corridas es mayor que el $\approx$0.02 estimado
+con la réplica E2. En prueba la dispersión es menor ($\pm$0.026).
+\textbf{(ii) Transferencia de aprendizaje.} EfficientNetB0 quedó por debajo de E3 en validación (0.813 frente a 0.848 de media), pero en prueba
+iguala al mejor \emph{checkpoint} de E3 (\CnnTlAcc{} de exactitud, \CnnTlF{} de F1; intervalos prácticamente idénticos). Con la regla fijada de
+antemano (elegir solo por validación) el modelo final sigue siendo E3; cambiarlo después de ver la prueba sería seleccionar sobre ella. La discrepancia
+indica que la diferencia entre ambos modelos está dentro del error de estimación de una sola partición. En la fase con la base congelada, la
+exactitud de validación de EfficientNetB0 no pasó de 0.68: las representaciones de ImageNet no bastan para TC y la ganancia vino del ajuste fino.
+\textbf{(iii) Validación frente a prueba.} E4 baja de 0.817 a 0.759 de exactitud y E1 de 0.800 a 0.714; B0 y EfficientNetB0 suben; E3 y E5 se
+mantienen dentro de $\pm$0.02 (salvo la semilla 2 de E3, que sube de 0.795 a 0.832). La prueba tiene otra mezcla de clases (403 cálculos frente a 325 en validación), lo que también explica parte de las diferencias por clase.
+
+\begin{table}[H]\centering\small\tablefit{cnn_final.tex}
+\caption{CNN en la partición agrupada (media $\pm$ desv.\ est.\ entre semillas). GMACs por imagen; ms/img medido en inferencia por lotes de 32 en la GPU de Colab.
+En negrita, el modelo elegido por validación.}\label{tab:cnn-final}\end{table}
+
+\begin{figure}[H]\centering
+\begin{subfigure}{.49\linewidth}\safefig{final_val_vs_test.png}{width=\linewidth}\caption{F1 macro en validación y prueba.}\end{subfigure}\hfill
+\begin{subfigure}{.49\linewidth}\safefig{final_confusion_test.png}{width=\linewidth}\caption{Matriz de confusión en prueba del modelo final.}\end{subfigure}
+\caption{Resultados de la CNN en el conjunto de prueba.}\label{fig:cnn-test}\end{figure}
+
+\begin{table}[H]\centering\small\tablefit{cnn_test_detalle.tex}
+\caption{Detalle por corrida en prueba con IC\,95\,\% por \emph{bootstrap} (1\,000 remuestreos).}\label{tab:cnn-detalle}\end{table}
+
+\subsection{Ablaciones}
+Las ablaciones parten de E5 con un presupuesto de 25 épocas (\texttt{A0\_corto}) y cambian un único factor
+(Tabla~\ref{tab:cnn-abl}). El cambio de GroupNorm a BatchNorm es el único efecto claramente mayor que el ruido entre corridas
+($\approx$0.02 de exactitud): +0.107 de F1 macro y +0.100 de exactitud. Eliminar el aumento fotométrico ($-0.016$ de F1, $-0.004$ de
+exactitud) no tiene un efecto claro y el lr constante (+0.032 de F1) queda en el límite del ruido. Esto explica por qué E3, con BatchNorm, supera a E4 y E5, con GroupNorm: la
+normalización por lote, no la regularización adicional, es el factor que más pesa en este problema.
+\begin{table}[H]\centering\small\safeinput{cnn_ablaciones.tex}
+\caption{Ablaciones de un factor sobre la referencia \texttt{A0\_corto} (validación, semilla 42).}\label{tab:cnn-abl}\end{table}
+
+\subsection{Curvas de aprendizaje}
+\begin{figure}[H]\centering
+\begin{subfigure}{.49\linewidth}\safefig{e3_curvas.png}{width=\linewidth}\caption{E3 (semilla 42).}\end{subfigure}\hfill
+\begin{subfigure}{.49\linewidth}\safefig{tl_effnetb0_curvas.png}{width=\linewidth}\caption{EfficientNetB0: cabeza y ajuste fino.}\end{subfigure}
+\caption{Pérdida y exactitud de entrenamiento y validación; la línea punteada marca la época con menor pérdida de validación.}\label{fig:cnn-curvas}\end{figure}
+
+\subsection{Análisis de errores}
+El modelo final comete \CnnNErr{} errores en los \CnnNTest{} cortes de prueba. El par más frecuente es \CnnTopErr. La Tabla~\ref{tab:cnn-pc}
+muestra las métricas por clase y la Tabla~\ref{tab:cnn-pares}, los pares de confusión; la Fig.~\ref{fig:cnn-err} presenta los errores
+de mayor confianza. El error dominante, tumores clasificados como normales, es también el clínicamente más grave y ya era el más frecuente
+en validación (55 casos en la entrega 2): es un patrón estable del modelo, no ruido de la partición. El desempeño es similar en cortes axiales
+(F1 macro 0.877) y coronales (0.882), aunque el recall de tumor baja a 0.78 en la vista axial. En validación, Grad-CAM (Fig.~\ref{fig:gradcam})
+muestra activaciones sobre la pelvis, la columna o la mesa del tomógrafo en parte de los errores, lo que sugiere atajos que no dependen del riñón.
+\begin{table}[H]\centering\small
+\begin{minipage}{.52\linewidth}\centering\safeinput{cnn_perclass_test.tex}\captionof{table}{Métricas por clase en prueba.}\label{tab:cnn-pc}\end{minipage}\hfill
+\begin{minipage}{.44\linewidth}\centering\safeinput{cnn_pares_error.tex}\captionof{table}{Pares de error más frecuentes.}\label{tab:cnn-pares}\end{minipage}
+\end{table}
+\begin{figure}[H]\centering\safefig{final_errores_test_top10.png}{width=.95\linewidth}
+\caption{Diez errores de prueba con mayor confianza del modelo final.}\label{fig:cnn-err}\end{figure}
+\begin{figure}[H]\centering\safefig{e3_gradcam_err.png}{width=.95\linewidth}
+\caption{Grad-CAM de E3 en validación sobre cortes normales clasificados como cálculo.}\label{fig:gradcam}\end{figure}
+
+% =====================================================================================
+\section{Resultados: RNN}
+\subsection{Del fallo de optimización al sobreajuste}
+La Tabla~\ref{tab:rnn-e3} resume las diez configuraciones de esta entrega. Corregir solo el entrenamiento (\texttt{F0}, misma
+arquitectura que la base) eleva la exactitud de entrenamiento a \RnnFixTrainAcc; con la secuencia de potencia por banda y BiGRU con
+atención (\texttt{F3}) llega a \RnnBestTrainAcc. El problema de la entrega 2 queda resuelto: el modelo ahora sí ajusta los datos. Sin
+embargo, la pérdida de validación se aleja de $\ln 9$ hacia arriba mientras la de entrenamiento baja (11.7 en la época elegida de
+\texttt{F3}; Fig.~\ref{fig:rnn-curvas}), y el F1 macro de validación no supera 0.142 en ninguna configuración: sobreajuste completo.
+
+\begin{table}[H]\centering\small\tablefit{ablation_rnn_e3.tex}
+\caption{Experimentos RNN de la entrega 3 (semilla 42, partición por ventana). $\Delta$ respecto a \texttt{F0}; R1 usa la partición aleatoria.}\label{tab:rnn-e3}\end{table}
+
+\begin{figure}[H]\centering\safefig{curves_rnn_best.pdf}{width=.92\linewidth}
+\caption{Curvas de la mejor configuración por validación (\texttt{F3}): el entrenamiento converge, la validación no mejora.}\label{fig:rnn-curvas}\end{figure}
+
+\subsection{Prueba, semillas y controles}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrr}\toprule
+Modelo / control & Partición & Acc.\ prueba & F1 macro prueba\\\midrule
+Azar (1/9) & -- & 0.111 & 0.111\\
+Base entrega 2 (\texttt{A0}) & ventana & \RnnBaseTestAcc & \RnnBaseTestFmacro\\
+Random Forest, potencia por banda & ventana & 0.085 & 0.081\\
+\textbf{BiGRU + atención, potencia por banda (\texttt{F3}, 3 semillas)} & ventana & \textbf{0.105 $\pm$ 0.010} & \textbf{0.103 $\pm$ 0.010}\\
+\quad voto por ventana de 8~s (52 ventanas) & ventana & 0.083 $\pm$ 0.022 & --\\\midrule
+Random Forest, potencia por banda & aleatoria & 0.283 & 0.271\\
+\texttt{F3} con partición aleatoria (\texttt{R1}) & aleatoria & \RnnLeakyTestAcc & \RnnLeakyTestFmacro\\\bottomrule
+\end{tabular}
+\caption{RNN en prueba frente al azar y a los controles. La partición aleatoria comparte ventanas entre entrenamiento y prueba.}\label{tab:rnn-test}\end{table}
+
+El modelo elegido por validación (\texttt{F3}) obtiene en prueba \RnnBestTestAcc{} de exactitud y \RnnBestTestFmacro{} de F1 macro; en tres
+semillas, $0.105\pm0.010$ y $0.103\pm0.010$ (Tabla~\ref{tab:rnn-test}). El voto por ventana no ayuda ($0.083\pm0.022$). Con solo
+52 ventanas de prueba, el error estándar de una exactitud de 0.11 es $\sqrt{0.11\cdot0.89/52}\approx0.043$; ningún modelo se separa del
+azar. El F1 de validación de 0.142 es el máximo de diez configuraciones sobre el mismo conjunto, y su caída en prueba es la esperada por
+selección. La configuración con aumento (\texttt{F7}) obtuvo la mejor cifra de prueba (0.130), pero no fue elegida porque la selección se hace
+solo con validación, y la diferencia está dentro del error estándar.
+
+\paragraph{El control con fuga.} El mismo modelo con la partición aleatoria (\texttt{R1}) alcanza \RnnLeakyTestAcc{} en prueba, y el Random Forest
+0.283. Ambos aprenden cuando las ventanas de prueba también están en entrenamiento, y caen al azar cuando no. Lo aprendido es
+específico de cada registro de 8~s (estado de la sesión, impedancia, artefactos) y no se transfiere a registros nuevos de la misma clase.
+\begin{figure}[H]\centering
+\begin{subfigure}{.49\linewidth}\safefig{comparacion_rnn_f1.pdf}{width=\linewidth}\caption{F1 de validación de las 32 corridas.}\end{subfigure}\hfill
+\begin{subfigure}{.46\linewidth}\safefig{confusion_rnn_best.pdf}{width=\linewidth}\caption{Confusión en prueba de \texttt{F3}.}\end{subfigure}
+\caption{Resumen de la línea RNN.}\label{fig:rnn-resumen}\end{figure}
+
+\subsection{Análisis de errores}
+El modelo falla \RnnNErr{} de \RnnNTest{} fragmentos de prueba. A diferencia de la entrega 2, en la que el 51.6\,\% de las predicciones era
+«Ayuda», ahora las predicciones están repartidas (la clase más predicha, \RnnDomClass, recibe el 16.8\,\%) y el F1 por clase va de 0.05
+(Hambre) a 0.16 (Dolor) (Tabla~\ref{tab:rnn-pc}). No hay pares de palabras sistemáticamente confundidos: la confusión más frecuente,
+\RnnBestTop, apenas supera lo esperado por azar. El patrón es el de un clasificador sin información de clase, no el de clases parecidas
+entre sí.
+\begin{table}[H]\centering\small\safeinput{perclass_rnn.tex}\caption{Métricas por clase en prueba de \texttt{F3}.}\label{tab:rnn-pc}\end{table}
+
+% =====================================================================================
+\section{Discusión}
+\subsection{Compromisos de costo y desempeño}
+La Tabla~\ref{tab:cnn-final} incluye parámetros, MACs por imagen, tiempo de entrenamiento y latencia. E3 tiene \CnnEthreeParams{} parámetros y
+\CnnEthreeGmacs{} GMACs por imagen; EfficientNetB0 tiene \CnnTlParams{} parámetros y \CnnTlGmacs{} GMACs. Las MACs de E3 son altas para su
+número de parámetros porque las dos convoluciones del primer bloque operan a resolución completa ($224\times224$). El compromiso favorece a
+EfficientNetB0 en todo salvo memoria: con la misma exactitud en prueba, requiere unas 6.7 veces menos operaciones por imagen y se entrenó en
+8.2~min frente a 34~min de media de E3, a cambio de 3.4 veces más parámetros. La latencia medida es parecida (4.4 frente a 4.9~ms por imagen),
+porque en lotes pequeños la GPU no está limitada por el cómputo. Para un despliegue en CPU, EfficientNetB0 sería la opción preferible. La RNN final es mucho más
+ligera: 87\,818 parámetros y 1.27~M MACs por fragmento, con 49~s de entrenamiento en GPU. La CRNN con cinco bandas cuesta 4.4 veces más
+MACs (5.5~M) sin mejorar la validación.
+
+\subsection{Comparación entre las dos líneas}
+Ambas líneas comparten el hallazgo central: la partición aleatoria infla las métricas. En la CNN, el Random Forest pasa de 0.949 a 0.819 y
+E4 de 0.922 a 0.817; aun así, la CNN conserva una señal real y supera al baseline en prueba. En la RNN, la fuga explica toda la señal
+observada: sin ella, ni el Random Forest ni las redes superan el azar. La diferencia es plausible: un tumor o un quiste dejan una huella
+visual en el corte, mientras que el habla imaginada con un EEG de consumo de 14 canales produce cambios mucho más débiles que la variabilidad
+entre registros.
+
+\subsection{Limitaciones}
+\begin{itemize}
+\item \textbf{Sin identificador de paciente o sujeto.} En TC, los grupos de casi-duplicados aproximan los estudios, pero cortes del mismo paciente
+alejados entre sí pueden seguir en particiones distintas; el desempeño real en pacientes nuevos puede ser menor. En EEG no es posible evaluar
+entre sujetos.
+\item \textbf{Tamaño de la prueba RNN.} 52 ventanas independientes dan intervalos de $\pm$0.08; no se descarta una señal débil por debajo de esa
+resolución.
+\item \textbf{Semillas y ablaciones.} Tres semillas para E3 y una para EfficientNetB0 y las ablaciones, que además se corrieron en régimen corto.
+Dada la varianza observada en E3 ($\pm$0.05 de F1 en validación), las diferencias de una sola corrida menores que eso no son concluyentes.
+\item \textbf{Atajos visuales.} Grad-CAM sugiere que la CNN usa en parte regiones fuera del riñón; no hay validación clínica ni segmentación.
+\item \textbf{Entorno.} Las corridas se ejecutaron en GPU de Colab (T4 y L4); el determinismo entre GPUs distintas no está garantizado.
+\end{itemize}
+
+\subsection{Trabajo futuro}
+\begin{itemize}
+\item CNN: más semillas para EfficientNetB0 y ensambles de semillas para reducir la varianza de BatchNorm; partición por estudio con metadatos DICOM, recorte o segmentación del riñón para eliminar atajos, validación cruzada agrupada y
+calibración de probabilidades antes de cualquier uso de triaje.
+\item RNN: validación cruzada por ventana con 5 pliegues para reducir la varianza; modelos específicos de sujeto si se recuperan los
+identificadores; aprendizaje autosupervisado sobre EEG sin etiquetas; comparación de reposo frente a habla imaginada (2 clases) como
+prueba de detectabilidad más sensible.
+\end{itemize}
+
+\section{Conclusiones}
+La CNN final, elegida solo por validación, alcanza en prueba \CnnFinalAcc{} de exactitud y \CnnFinalF{} de F1 macro con una partición sin
+casi-duplicados compartidos, por encima del baseline de histogramas (\CnnRfAcc); EfficientNetB0 logra lo mismo con muchas menos operaciones. La mejora más importante de todo el proyecto no fue de
+arquitectura sino de evaluación: detectar y eliminar la fuga cambió las conclusiones en ambas líneas. En la RNN, corregir la optimización
+permitió una conclusión que la entrega 2 no podía sostener: los modelos ajustan los datos y explotan la fuga, pero no encuentran señal de
+habla imaginada que generalice a registros nuevos. Ese resultado negativo, con controles que lo respaldan, es el hallazgo principal de la línea RNN.
+
+% =====================================================================================
+\clearpage
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{abadi} Abadi, M., Barham, P., Chen, J., Chen, Z., Davis, A., Dean, J., et~al. (2016). TensorFlow: A system for large-scale machine learning. En \emph{12th USENIX Symposium on Operating Systems Design and Implementation} (pp.~265--283).
+\bibitem{bahdanau} Bahdanau, D., Cho, K., \& Bengio, Y. (2015). Neural machine translation by jointly learning to align and translate. En \emph{International Conference on Learning Representations}.
+\bibitem{breiman} Breiman, L. (2001). Random forests. \emph{Machine Learning, 45}(1), 5--32.
+\bibitem{cho} Cho, K., van Merriënboer, B., Gulcehre, C., Bahdanau, D., Bougares, F., Schwenk, H., \& Bengio, Y. (2014). Learning phrase representations using RNN encoder--decoder for statistical machine translation. En \emph{Proceedings of EMNLP} (pp.~1724--1734).
+\bibitem{efron} Efron, B., \& Tibshirani, R. J. (1993). \emph{An introduction to the bootstrap}. Chapman \& Hall.
+\bibitem{he} He, K., Zhang, X., Ren, S., \& Sun, J. (2016). Deep residual learning for image recognition. En \emph{Proceedings of CVPR} (pp.~770--778).
+\bibitem{hochreiter} Hochreiter, S., \& Schmidhuber, J. (1997). Long short-term memory. \emph{Neural Computation, 9}(8), 1735--1780.
+\bibitem{ioffe} Ioffe, S., \& Szegedy, C. (2015). Batch normalization: Accelerating deep network training by reducing internal covariate shift. En \emph{Proceedings of ICML} (pp.~448--456).
+\bibitem{islam} Islam, M. N., Hasan, M., Hossain, M. K., Alam, M. G. R., Uddin, M. Z., \& Soylu, A. (2022). Vision transformer and explainable transfer learning models for auto detection of kidney cyst, stone and tumor from CT-radiography. \emph{Scientific Reports, 12}, 11440.
+\bibitem{kapoor} Kapoor, S., \& Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. \emph{Patterns, 4}(9), 100804.
+\bibitem{kingma} Kingma, D. P., \& Ba, J. (2015). Adam: A method for stochastic optimization. En \emph{International Conference on Learning Representations}.
+\bibitem{lara} Lara Arellano, E., Takacs, A., \& Rodríguez-Reséndiz, J. (s.\,f.). \emph{EEGIS: Electroencephalogram imagined speech dataset} [Conjunto de datos]. Mendeley Data. \url{https://data.mendeley.com/datasets/73g4fw884c/1}
+\bibitem{lawhern} Lawhern, V. J., Solon, A. J., Waytowich, N. R., Gordon, S. M., Hung, C. P., \& Lance, B. J. (2018). EEGNet: A compact convolutional neural network for EEG-based brain--computer interfaces. \emph{Journal of Neural Engineering, 15}(5), 056013.
+\bibitem{sgdr} Loshchilov, I., \& Hutter, F. (2017). SGDR: Stochastic gradient descent with warm restarts. En \emph{International Conference on Learning Representations}.
+\bibitem{loshchilov} Loshchilov, I., \& Hutter, F. (2019). Decoupled weight decay regularization. En \emph{International Conference on Learning Representations}.
+\bibitem{mitchell} Mitchell, M., Wu, S., Zaldivar, A., Barnes, P., Vasserman, L., Hutchinson, B., Spitzer, E., Raji, I. D., \& Gebru, T. (2019). Model cards for model reporting. En \emph{Proceedings of FAT*} (pp.~220--229).
+\bibitem{paszke} Paszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., et~al. (2019). PyTorch: An imperative style, high-performance deep learning library. \emph{Advances in Neural Information Processing Systems, 32}.
+\bibitem{selvaraju} Selvaraju, R. R., Cogswell, M., Das, A., Vedantam, R., Parikh, D., \& Batra, D. (2017). Grad-CAM: Visual explanations from deep networks via gradient-based localization. En \emph{Proceedings of ICCV} (pp.~618--626).
+\bibitem{tan} Tan, M., \& Le, Q. (2019). EfficientNet: Rethinking model scaling for convolutional neural networks. En \emph{Proceedings of ICML} (pp.~6105--6114).
+\bibitem{wu} Wu, Y., \& He, K. (2018). Group normalization. En \emph{Proceedings of ECCV} (pp.~3--19).
+\end{thebibliography}
+
+\appendix
+\section{Bitácora de experimentos RNN}\label{app:log}
+\begin{table}[H]\centering\scriptsize\tablefit{log_all.tex}
+\caption{Las 32 corridas RNN (entregas 2 y 3). Hiperparámetros completos en \texttt{rnn/logs/experiment\_log.csv}; la bitácora CNN está en
+\texttt{cnn/results/experiment\_log\_consolidado.csv}.}\end{table}
+\section{Tarjetas de modelo}
+Las tarjetas de modelo \cita{mitchell} de ambos modelos están en \texttt{cnn/MODEL\_CARD.md} y \texttt{rnn/MODEL\_CARD.md} del repositorio.
+\end{document}

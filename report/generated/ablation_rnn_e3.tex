@@ -1,0 +1,16 @@
+\begin{tabular}{p{1.9cm}p{4.6cm}rrrrrr}
+\toprule
+Exp. & Cambio & Acc. train & F1 val & $\Delta$ F1 vs F0 & F1 test & Parám. & s \\
+\midrule
+F0\_fix\_lstm & baseline LSTM(64,32) + entrenamiento corregido (lote 64, 200 ép., ES por F1 val) & 0.213 & 0.109 & -- & 0.103 & 34.4k & 21 \\
+F1\_bp\_lstm & F0 + entrada: secuencia de log-potencia por banda (70x15) & 0.926 & 0.112 & +0.003 & 0.119 & 48.7k & 28 \\
+F2\_bp\_bigru & F1 + BiGRU & 0.960 & 0.130 & +0.021 & 0.104 & 85.7k & 30 \\
+F3\_bp\_bigru\_attn & F2 + pooling por atención & 0.981 & 0.142 & +0.033 & 0.113 & 87.8k & 49 \\
+F4\_call & CRNN (Conv1d x2 + BiGRU + atención), 5 bandas crudas & 0.740 & 0.136 & +0.027 & 0.101 & 145.9k & 77 \\
+F5\_cgamma & F4 con solo banda gamma & 0.507 & 0.130 & +0.021 & 0.103 & 120.8k & 33 \\
+F6\_bp\_reg & F3 + AdamW wd 1e-2, LS 0.1, coseno, clipping & 0.911 & 0.131 & +0.022 & 0.107 & 87.8k & 30 \\
+F7\_bp\_aug & F3 + aumento (ruido, escala, desplazamiento) & 0.794 & 0.131 & +0.022 & 0.129 & 87.8k & 24 \\
+F8\_bp\_lr3e4 & F3 con lr 3e-4 & 0.842 & 0.121 & +0.012 & 0.109 & 87.8k & 37 \\
+F9\_bp\_wide & F3 con capas 128,64 y dropout 0.5 & 0.170 & 0.115 & +0.007 & 0.074 & 285.8k & 15 \\
+\bottomrule
+\end{tabular}
