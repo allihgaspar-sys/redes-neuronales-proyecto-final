@@ -67,8 +67,8 @@
 % =====================================================================================
 \begin{titlepage}\centering\vspace*{1.5cm}
 {\large \Institucion\par}\vspace{0.4cm}
-{\large MCI16-415 --- Redes Neuronales y Aprendizaje Profundo\par}\vspace{2cm}
-{\LARGE\bfseries Redes convolucionales y recurrentes bajo un protocolo de evaluación sin fuga:\\[4pt]
+{\large MCIA--- Redes Neuronales \par}\vspace{2cm}
+{\LARGE\bfseries Redes convolucionales y recurrentes:\\[4pt]
 clasificación de tomografías renales y de habla imaginada en EEG\par}\vspace{1.2cm}
 {\large Trabajo final --- Entrega 3 (semana 20): informe técnico\par}\vspace{2.5cm}
 {\large \Autor\par}\vspace{2pt}{\Matricula\par}\vspace{0.6cm}
@@ -78,8 +78,7 @@ clasificación de tomografías renales y de habla imaginada en EEG\par}\vspace{1
 \end{titlepage}
 
 \begin{abstract}\noindent
-Se presentan dos clasificadores profundos evaluados con un mismo principio: \emph{ninguna muestra casi idéntica puede aparecer a ambos
-lados de la partición}. (i)~Una red convolucional (CNN) clasifica cortes de tomografía computarizada (TC) renal en cuatro clases
+Se presentan dos clasificadores profundos : (i)~Una red convolucional (CNN) clasifica cortes de tomografía computarizada (TC) renal en cuatro clases
 (quiste, normal, cálculo, tumor). Tras eliminar 1\,225 duplicados exactos y agrupar casi-duplicados con \emph{embeddings} de ResNet50,
 el modelo final (\CnnFinalFam) obtiene en el conjunto de prueba, evaluado una sola vez, una exactitud de \CnnFinalAcc{} (IC\,95\,\%
 \CnnFinalAccCI) y un F1 macro de \CnnFinalF{}, frente a \CnnRfAcc{} de un Random Forest sobre histogramas de intensidad.
